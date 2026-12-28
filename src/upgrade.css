@@ -340,3 +340,56 @@ main {
     height: 2.3em;
   }
 }
+.aboutPost {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  margin-bottom: 28px;
+  padding: clamp(22px, 3.5vw, 55px);
+  border-radius: 16px;
+  border: 1px solid #ffffff20;
+  background:
+    radial-gradient(ellipse at left bottom, #ff263f14, transparent 65%),
+    radial-gradient(#ffffff0d 1px, transparent 1px) 0 0/18px 18px,
+    #101219;
+}
+.aboutPost strong {
+  display: block;
+  color: white;
+  font-weight: 750;
+  font-size: clamp(30px, 3.6vw, 58px);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  margin-top: 15px;
+}
+.aboutPost > div + div {
+  border-left: 1px solid #ffffff26;
+  padding-left: 5vw;
+}
+.aboutPost small svg {
+  color: var(--red);
+}
+.aboutPost > div + div small:before {
+  display: none;
+}
+.aboutPost address {
+  white-space: pre-wrap;
+  font-style: normal;
+  line-height: 1.8;
+  letter-spacing: 0.045em;
+  color: #dce0eb;
+  font-size: clamp(12px, 1vw, 15px);
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  .aboutPost {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .aboutPost > div + div {
+    border-left: 0;
+    border-top: 1px solid #ffffff26;
+    padding: 22px 0 0;
+  }
+}

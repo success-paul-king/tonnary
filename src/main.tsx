@@ -12,7 +12,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import { motion, MotionConfig } from "motion/react";
-import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowUpRight, Mailbox } from "lucide-react";
 import {
   routes,
   path,
@@ -225,8 +225,8 @@ function Page({ name }: { name: string }) {
       "Practical reading for weighing, logistics and operations teams.",
     ],
     About: [
-      "Independent weighing and material intelligence.",
-      "Established in 2025 and based in Canada, TONNARY brings weighing and material records together. Our mission is to give teams a shared, verifiable account of every material movement.",
+      "Clarity for|every tonne.",
+      "TONNARY brings weighing and material records together. Our mission is to give teams a shared, verifiable account of every material movement.",
     ],
     Privacy: [
       "Privacy Policy",
@@ -244,7 +244,18 @@ function Page({ name }: { name: string }) {
     <>
       <section className={"intro page " + name.toLowerCase()}>
         <small>{name}</small>
-        {title.includes("|") ? (
+        {name === "About" ? (
+          <>
+            <Type
+              phrases={[
+                title,
+                "Clarity for|every load.",
+                "Clarity for|every delivery.",
+              ]}
+            />
+            <p>{body}</p>
+          </>
+        ) : title.includes("|") ? (
           <Type
             phrases={
               name === "Platform"
@@ -418,6 +429,29 @@ function App() {
           )}
       </main>
       <footer className="wrap">
+        {/^\/about\/?$/i.test(pathname) && (
+          <div className="aboutPost">
+            <div>
+              <small>Established in 2025</small>
+              <strong>
+                Based in Canada<em>.</em>
+              </strong>
+            </div>
+            <div>
+              <small>
+                <Mailbox aria-hidden size={19} /> Mailing address
+              </small>
+              <address>
+                VINCENT PAUL SOMTOCHUKWU
+                <br />
+                PO BOX 6201 STN A<br />
+                {"SIMON BC  V8X 3X2"}
+                <br />
+                CANADA
+              </address>
+            </div>
+          </div>
+        )}
         <div>
           <Logo />
           <p>Every tonne. Every movement. Every detail.</p>
