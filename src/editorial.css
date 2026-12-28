@@ -477,7 +477,7 @@ header.front,
 .front nav.opened,
 .front aside,
 .weighHero {
-  background-color: #091728;
+  background-color: #162f30;
   color: #f6f8fa;
   --red: #ff5d4c;
   --edge: #ffffff25;
@@ -500,7 +500,7 @@ header.front {
 }
 .weighHero {
   background-image:
-    linear-gradient(90deg, #091728 8%, transparent),
+    linear-gradient(90deg, #162f30 8%, transparent),
     linear-gradient(#ffffff07 1px, transparent 1px),
     linear-gradient(90deg, #ffffff07 1px, transparent 1px);
   background-size:
@@ -524,14 +524,14 @@ header.front {
 .reviewWindow strong,
 .reviewWindow .more,
 .reviewWindow svg {
-  color: #74ded7;
+  color: #97e3c3;
 }
 .weighHero small:before {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #62ded8;
-  box-shadow: 0 0 0 5px #62ded81a;
+  background: #97e3c3;
+  box-shadow: 0 0 0 5px #97e3c31a;
 }
 .weighHero h1 {
   font-size: min(5.85vw, 92px);
@@ -540,27 +540,27 @@ header.front {
 }
 .weighHero em {
   font: inherit;
-  color: #70dfda;
+  color: #97e3c3;
 }
 .weighHero h1 i {
-  background: #70dfda;
+  background: #97e3c3;
 }
 .weighHero p {
-  color: #c3cedb;
+  color: #dde8e4;
   max-width: 510px;
 }
 .weighHero .aiLink {
-  text-decoration-color: #6b879e;
+  text-decoration-color: #799e95;
 }
 .weighHero .actions {
   flex-wrap: wrap;
 }
 .reviewWindow {
-  background: linear-gradient(135deg, #142942, #0c1e32);
-  border: 1px solid #334962;
+  background: linear-gradient(135deg, #214342, #102927);
+  border: 1px solid #45615b;
   border-radius: 14px;
   box-shadow: 0 24px 56px #0003;
-  color: #cdd9e6;
+  color: #dde8e4;
   font-size: clamp(13px, 1.03vw, 16px);
 }
 .windowTitle {
