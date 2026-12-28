@@ -406,7 +406,7 @@ export function Portfolio() {
     return <Navigate replace to="/our-work" />;
   return (
     <section className="folio">
-      <small>Industry demonstrations · Fictional projects</small>
+      <small>Industry demonstrations</small>
       {p ? <Case p={p} view={view} /> : <Index />}
     </section>
   );
