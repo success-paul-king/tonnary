@@ -1,3 +1,4 @@
+import { Signup } from "./Field";
 import { Portfolio } from "./Portfolio";
 import { Work, Workflow } from "./operations";
 import Pricing, { plans } from "./Pricing";
@@ -33,6 +34,7 @@ import {
 import "@fontsource-variable/manrope";
 import "./style.css";
 import "./upgrade.css";
+import "./editorial.css";
 function Logo() {
   return (
     <Link to="/" className="logo">
@@ -105,8 +107,8 @@ function Header() {
           <Link className="signin" to="/signin">
             Sign In
           </Link>
-          <Link className="btn" to="/contact">
-            Request a Demo <ArrowUpRight />
+          <Link className="btn" to="/signup">
+            Sign up <ArrowUpRight />
           </Link>
           <button
             className="mobile"
@@ -209,8 +211,8 @@ function Page({ name }: { name: string }) {
       "One platform for|weighing intelligence.",
     ],
     Solutions: [
-      "Independent Weighing Intelligence for|Real Operations.",
-      "Independent Weighing Intelligence for|Better Accountability.",
+      "Find the gap between|dispatch and delivery.",
+      "Find the gap between|tickets and invoices.",
     ],
     Industries: [
       "Different materials.|One clear record.",
@@ -269,7 +271,7 @@ function Page({ name }: { name: string }) {
                   ? [
                       title,
                       body,
-                      "Independent Weighing Intelligence for|Complete Visibility.",
+                      "Find the gap between|orders and receipts.",
                     ]
                   : [title, body]
             }
@@ -403,6 +405,7 @@ function App() {
       <main key={pathname}>
         <Routes>
           <Route path="/our-work/:company/:view?" element={<Portfolio />} />
+          <Route path="/signup" element={<Signup />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/" element={<Home />} />
           <Route path="/contact" element={<Contact />} />
@@ -416,13 +419,14 @@ function App() {
           <Route path="*" element={<Page name="Missing" />} />
         </Routes>
         {pathname !== "/pricing" &&
+          pathname !== "/signup" &&
           pathname !== "/signin" &&
           pathname !== "/contact" && (
             <div className="cta center">
               <h2>Take control of every tonne.</h2>
               <p>
-                Bring your weighing records, material movements and operational
-                intelligence together with TONNARY.
+                Bring a dispatch ticket and a delivery receipt to a walkthrough
+                with our team.
               </p>
               <Actions demo />
             </div>
@@ -483,11 +487,11 @@ function App() {
           ·{" "}
           <a
             style={{ display: "inline" }}
-            href="https://www.linkedin.com/"
+            href="https://www.google.com/search?q=TONNARY+Canada+LinkedIn"
             target="_blank"
             rel="noopener noreferrer"
           >
-            LinkedIn
+            Search Google for TONNARY on LinkedIn
           </a>
         </div>
       </footer>

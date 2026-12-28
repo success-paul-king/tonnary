@@ -151,7 +151,7 @@ header .btn {
   z-index: -2;
 }
 .scene {
-  background: url(/hero.png) center center/cover;
+  background: url(/fleet.webp) center center/cover;
   animation: zoom 19s ease-in-out infinite alternate;
 }
 .hero:after {
@@ -324,7 +324,7 @@ footer,
 }
 .photo {
   aspect-ratio: 1;
-  background-image: url(/industries.png);
+  background-image: url(/plant.webp);
   background-size: 300% 300%;
   transition: transform 0.6s;
 }
@@ -826,7 +826,7 @@ form p {
 .access {
   background:
     linear-gradient(90deg, #090b10 12%, #090b10bb 40%, #090b1033),
-    url(/hero.png) 72% center/cover;
+    url(/fleet.webp) 72% center/cover;
   min-height: calc(100svh - 80px);
   display: grid;
   align-items: center;

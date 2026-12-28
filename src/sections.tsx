@@ -1,3 +1,4 @@
+import { Field, Review } from "./Field";
 import { Capabilities, Console, Features, Workflow, Work } from "./operations";
 import {
   ArrowRight,
@@ -71,29 +72,23 @@ export function Founders() {
   return (
     <section className="center">
       <small>Leadership</small>
-      <h2>The minds behind the intelligence.</h2>
-      <p>
-        Building a smarter, more transparent and accountable future for
-        industrial operations.
-      </p>
+      <h2>Meet the founders.</h2>
+      <p>TONNARY is a Canadian B2B software company founded in 2025.</p>
       <div className="pair reveal">
         {["VINCENT PAUL SOMTOCHUKWU", "ANIETO SOPIA CHIAMAKA"].map(
           (name, i) => (
             <article key={name}>
-              <svg aria-hidden viewBox="-90 -90 180 180">
-                {Array.from({ length: 18 }, (_, j) => (
-                  <polygon
-                    key={j}
-                    points={i ? "0,-82 72,42 -72,42" : "0,-80 80,0 0,80 -80,0"}
-                    transform={
-                      "rotate(" + j * 5 + ") scale(" + (1 - j * 0.033) + ")"
-                    }
-                    stroke={j % 4 ? "#bfc5d0" : "#ff303f"}
-                    fill="none"
-                  />
-                ))}
-              </svg>
               <h3>{name}</h3>
+              {!i && (
+                <a
+                  className="profile"
+                  href="https://www.linkedin.com/search/results/people/?keywords=Vincent%20Paul%20Somtochukwu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Find the founder on LinkedIn ↗
+                </a>
+              )}
               <small>{i ? "Co-founder" : "Founder"}</small>
             </article>
           ),
@@ -110,8 +105,18 @@ export function Industries({ full = false }) {
           <div
             className="photo"
             style={{
-              backgroundPosition:
-                (i % 3) * 50 + "% " + Math.floor(i / 3) * 50 + "%",
+              backgroundImage:
+                "url(/" +
+                [
+                  "port",
+                  "mine",
+                  "fleet",
+                  "quarry",
+                  "factory",
+                  "recycling",
+                  "plant",
+                ][i] +
+                ".webp)",
             }}
           />
         );
@@ -165,6 +170,7 @@ export function Platform() {
   return (
     <>
       <Console />
+      <Review />
       <Workflow />
       <Features />
       <section>
@@ -178,44 +184,9 @@ export function Platform() {
 export function Home() {
   return (
     <>
-      <div className="hero">
-        <div className="scene" />
-        <div className="scan" />
-        <div className="readout">
-          <Activity size={17} /> NET WEIGHT <b>28,640 kg</b>
-        </div>
-        <div className="wrap intro">
-          <small>Industrial Intelligence Platform</small>
-          <Type
-            phrases={[
-              "Independent intelligence for|every tonne.",
-              "Independent intelligence for|every movement.",
-              "Independent intelligence for|every transaction.",
-              "Independent intelligence for|every operation.",
-            ]}
-          />
-          <p>
-            Connect weighing records, reconcile material movements and turn
-            operational data into clear, actionable intelligence.
-          </p>
-          <Actions />
-          <div className="trust">
-            {[Database, ScanLine, ShieldCheck].map((Icon, i) => (
-              <span key={i}>
-                <Icon />
-                {
-                  [
-                    "Works with existing systems",
-                    "Detects weight discrepancies",
-                    "Full investigation and audit trail",
-                  ][i]
-                }
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
+      <Field />
       <Capabilities />
+      <Review />
       <Overview />
       <Work />
       <section className="sectors">

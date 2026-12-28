@@ -14,7 +14,7 @@ nav {
   background: linear-gradient(115deg, var(--red), #c8102e);
 }
 .scene {
-  background-image: url(/weighing.png);
+  background-image: url(/mine.webp);
   background-position: 82% center;
 }
 .hero .wrap {

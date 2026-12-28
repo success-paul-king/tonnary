@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
@@ -49,6 +50,9 @@ export default function SignIn() {
           <button type="submit" className="btn w-full mt-2">
             Sign In <ArrowRight />
           </button>
+          <Link className="more mt-5" to="/signup">
+            New to TONNARY? Sign up
+          </Link>
         </form>
       </section>
     </div>

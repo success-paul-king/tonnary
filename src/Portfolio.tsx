@@ -47,8 +47,19 @@ function Photo({ p }: { p: Project }) {
       <div
         className="photo"
         style={{
-          backgroundPosition:
-            (p.photo % 3) * 50 + "% " + Math.floor(p.photo / 3) * 50 + "%",
+          backgroundImage:
+            "url(/" +
+            [
+              "port",
+              "mine",
+              "plant",
+              "quarry",
+              "factory",
+              "recycling",
+              "plant",
+              "fleet",
+            ][p.photo] +
+            ".webp)",
         }}
       />
       <div>
@@ -395,7 +406,7 @@ export function Portfolio() {
     return <Navigate replace to="/our-work" />;
   return (
     <section className="folio">
-      <small>Industry Demonstrations</small>
+      <small>Industry demonstrations · Fictional projects</small>
       {p ? <Case p={p} view={view} /> : <Index />}
     </section>
   );

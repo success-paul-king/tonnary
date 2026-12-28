@@ -12,7 +12,11 @@ p.on("response", (r) => {
 await p.goto("http://localhost:5193/", { waitUntil: "networkidle" });
 const links = await p
   .locator("a")
-  .evaluateAll((els) => [...new Set(els.map((e) => e.pathname))]);
+  .evaluateAll((els) => [
+    ...new Set(
+      els.filter((e) => e.origin === location.origin).map((e) => e.pathname),
+    ),
+  ]);
 console.log(links);
 for (const width of [1440, 768, 375, 320]) {
   await p.setViewportSize({ width, height: 900 });
@@ -38,4 +42,3 @@ await p.fill("textarea", "Sample enquiry for demo");
 await p.click("form button");
 console.log(await p.locator("[role=status]").innerText());
 await browser.close();
-
