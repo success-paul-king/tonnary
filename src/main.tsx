@@ -37,7 +37,7 @@ import "./upgrade.css";
 import "./editorial.css";
 function Logo() {
   return (
-    <Link to="/" className="logo">
+    <Link to="/" aria-label="TONNARY home" className="logo">
       <img src="/mark.svg" alt="" />
       TONNARY
     </Link>
@@ -49,6 +49,7 @@ function Header() {
   const { pathname } = useLocation();
   return (
     <header
+      className={pathname === "/" ? "front" : ""}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           set(false);
@@ -68,37 +69,39 @@ function Header() {
       <div className="wrap flex items-center justify-between">
         <Logo />
         <nav className={open ? "opened" : ""}>
-          {routes.map((s) => (
-            <div key={s}>
-              <Link to={path(s)}>
-                {s}
-                {(pathname === path(s) ||
-                  pathname.startsWith(path(s) + "/")) && (
-                  <motion.span layoutId="active" className="active" />
-                )}
-              </Link>
-              {s === "Industries" && (
-                <>
-                  <button
-                    aria-label="Industry links"
-                    aria-expanded={drop}
-                    onClick={() => set(!drop)}
-                  >
-                    <ChevronDown size={14} />
-                  </button>
-                  {drop && (
-                    <aside>
-                      {sectors.map(([name], i) => (
-                        <Link key={name} to={"/industries#sector" + i}>
-                          {name}
-                        </Link>
-                      ))}
-                    </aside>
+          {routes
+            .filter((s) => s !== "Home")
+            .map((s) => (
+              <div key={s}>
+                <Link to={path(s)}>
+                  {s}
+                  {(pathname === path(s) ||
+                    pathname.startsWith(path(s) + "/")) && (
+                    <motion.span layoutId="active" className="active" />
                   )}
-                </>
-              )}
-            </div>
-          ))}
+                </Link>
+                {s === "Industries" && (
+                  <>
+                    <button
+                      aria-label="Industry links"
+                      aria-expanded={drop}
+                      onClick={() => set(!drop)}
+                    >
+                      <ChevronDown size={14} />
+                    </button>
+                    {drop && (
+                      <aside>
+                        {sectors.map(([name], i) => (
+                          <Link key={name} to={"/industries#sector" + i}>
+                            {name}
+                          </Link>
+                        ))}
+                      </aside>
+                    )}
+                  </>
+                )}
+              </div>
+            ))}
           <Link className="mobile" to="/signin">
             Sign In
           </Link>
@@ -268,11 +271,7 @@ function Page({ name }: { name: string }) {
                     "One platform for|operational intelligence.",
                   ]
                 : name === "Solutions"
-                  ? [
-                      title,
-                      body,
-                      "Find the gap between|orders and receipts.",
-                    ]
+                  ? [title, body, "Find the gap between|orders and receipts."]
                   : [title, body]
             }
           />

@@ -1,75 +1,79 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Type } from "./visuals";
-const slides = [
-  ["mine", "Mining", "Haul truck at a rock face", 1],
-  ["port", "Ports and terminals", "Container cranes above a cargo ship", 0],
-  ["factory", "Manufacturing", "Machinery on a production floor", 4],
-  ["quarry", "Quarries", "Aerial view of a stone quarry", 3],
-  ["recycling", "Recycling", "Sorted material bales at a recycling yard", 5],
-  ["plant", "Processing", "Pipes and towers at a processing plant", 6],
-  ["fleet", "Fleet operations", "Technician beside a truck in a workshop", 7],
-] as const;
 export function Field() {
-  const [n, show] = useState(0);
-  const [file, name, alt, id] = slides[n];
+  const result = classify(0, 240);
   return (
-    <div className="field">
-      <div className="intro">
-        <small>Industrial weighing software</small>
-        <Type
-          phrases={[
-            "Account for|every tonne.",
-            "Account for|every load.",
-            "Account for|every trip.",
-          ]}
-        />
-        <p>
-          TONNARY helps businesses match dispatch tickets to delivery receipts
-          and{" "}
-          <Link className="aiLink" to="/#ai">
-            use AI to investigate weight differences
-          </Link>
-          .
-        </p>
-        <div className="actions">
-          <Link className="btn" to="/contact">
-            Request a demo <ArrowUpRight />
-          </Link>
-          <Link className="more" to="/platform">
-            Explore the platform <ArrowRight />
-          </Link>
+    <div className="weighHero">
+      <div className="wrap weighLayout">
+        <div className="intro">
+          <small>AI-assisted weighing platform</small>
+          <Type
+            phrases={[
+              "Account for|every tonne.",
+              "Account for|every load.",
+              "Account for|every trip.",
+            ]}
+          />
+          <p>
+            TONNARY helps businesses match dispatch tickets to delivery receipts
+            and{" "}
+            <Link className="aiLink" to="/#ai">
+              use AI to investigate weight differences
+            </Link>
+            .
+          </p>
+          <div className="actions">
+            <Link className="btn" to="/contact">
+              Request a demo <ArrowUpRight />
+            </Link>
+            <Link className="btn outlineBtn" to="/platform">
+              Explore the platform <ArrowRight />
+            </Link>
+          </div>
+        </div>
+        <div
+          className="reviewWindow"
+          aria-label="Example AI ticket review"
+          role="region"
+        >
+          <div className="windowTitle">
+            <span aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            tonnary / ticket review
+          </div>
+          <div className="windowBody">
+            <strong>› Compare delivery DO-418</strong>
+            <div className="ticketGrid">
+              <span>Weight</span>
+              <span>Dispatch</span>
+              <span>Receipt</span>
+              <span>Gross</span>
+              <span>42,840 kg</span>
+              <span>42,840 kg</span>
+              <span>Tare</span>
+              <span>14,200 kg</span>
+              <span>14,440 kg</span>
+              <b>Net</b>
+              <b>28,640 kg</b>
+              <b>28,400 kg</b>
+            </div>
+            <strong>↓ AI review · 240 kg short</strong>
+            <h3>{result.label}</h3>
+            <p>
+              The loaded weights match. Check why the empty truck weighed 240 kg
+              more at the receiving site.
+            </p>
+            <Link className="more" to="/#ai">
+              Try different readings <ArrowRight />
+            </Link>
+          </div>
         </div>
       </div>
-      <figure>
-        <img
-          key={file}
-          src={"/" + file + ".webp"}
-          alt={alt}
-          fetchPriority="high"
-        />
-        <figcaption>
-          <Link
-            aria-live="polite"
-            to={id === 7 ? "/our-work/relaymere" : "/industries#sector" + id}
-          >
-            0{n + 1} / 07　 {name} <ArrowUpRight size={16} />
-          </Link>
-          <button
-            aria-label="Previous photograph"
-            onClick={() => show((n + 6) % 7)}
-          >
-            <ArrowLeft />
-          </button>
-          <button
-            aria-label="Next photograph"
-            onClick={() => show((n + 1) % 7)}
-          >
-            <ArrowRight />
-          </button>
-        </figcaption>
-      </figure>
     </div>
   );
 }

@@ -49,10 +49,12 @@ try {
             ".jpg",
         });
       if (route === "/") {
-        for (let i = 0; i < 7; i++) {
-          await p.locator("figure img").evaluate((el) => el.decode());
-          await p.click('[aria-label="Next photograph"]');
-        }
+        assert.equal(await p.locator('header nav a[href="/"]').count(), 0);
+        await p.waitForSelector(".reviewWindow");
+        await p.click('.weighHero a[href="/platform"]');
+        await p.waitForURL("**/platform");
+        await p.click("header .logo");
+        await p.waitForSelector(".reviewWindow");
         await p.locator("input[type=range]").last().fill("0");
         assert.match(await p.innerText(".balance h3"), /consistent/);
         await p.locator("input[type=range]").first().fill("-240");
