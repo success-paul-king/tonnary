@@ -476,7 +476,7 @@ function App() {
           </div>
         ))}
         <div className="col-span-full">
-          © {new Date().getFullYear()} TONNARY　 ·　{" "}
+          © 2025 TONNARY　 ·　{" "}
           <a style={{ display: "inline" }} href="mailto:pv513344@gmail.com">
             pv513344@gmail.com
           </a>{" "}
