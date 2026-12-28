@@ -1,0 +1,342 @@
+:root {
+  --red: #ff263f;
+  background: #07080c;
+  color: white;
+}
+header {
+  background: #07080cef;
+}
+nav {
+  white-space: nowrap;
+  gap: clamp(13px, 1.45vw, 30px);
+}
+.btn:not(.outlineBtn) {
+  background: linear-gradient(115deg, var(--red), #c8102e);
+}
+.scene {
+  background-image: url(/weighing.png);
+  background-position: 82% center;
+}
+.hero .wrap {
+  padding-block: 5vw 34px;
+}
+.hero h1 {
+  font-size: min(5vw, 85px);
+  height: 3.21em;
+  line-height: 1.07;
+}
+.hero p {
+  max-width: min(41%, 550px);
+}
+.trust {
+  margin-top: 4vw;
+}
+.core {
+  padding-top: 38px;
+}
+.five {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+.five a,
+.ticket,
+.rail,
+.module,
+.dashboard {
+  background: linear-gradient(130deg, #191c24, #111319);
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+}
+.five a {
+  padding: clamp(16px, 1.6vw, 27px);
+  transition: 0.3s;
+}
+.five a:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 28px #ff263f24;
+  border-color: var(--red);
+  color: white;
+}
+.five svg,
+.flow b,
+.ticket div:last-child strong {
+  color: var(--red);
+}
+.five h3 {
+  font-size: clamp(16px, 1.3vw, 22px);
+}
+.five p,
+.rail button {
+  font-size: 14px;
+  color: #a6abb5;
+}
+.flow {
+  background: none;
+}
+.flow li {
+  font-weight: 700;
+  position: relative;
+  padding-right: 12px;
+}
+.flow b {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #191c24;
+  border-radius: 50%;
+  border: 1px solid #ff263f66;
+  margin-bottom: 18px;
+}
+.flow li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 44px;
+  top: 22px;
+  width: calc(100% - 30px);
+  height: 2px;
+  background: linear-gradient(90deg, #33353e 30%, var(--red), #33353e 70%) 0
+    0/250% 100%;
+  animation: trace 3s linear infinite;
+}
+@keyframes trace {
+  to {
+    background-position: -166.67% 0;
+  }
+}
+.rail {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.rail button {
+  padding: 12px;
+  flex: auto;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.rail button:hover,
+.rail button[aria-pressed="true"] {
+  background: #ff263f1c;
+  color: white;
+  box-shadow: inset 0 -2px var(--red);
+}
+.module {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: clamp(22px, 4vw, 65px);
+  margin-bottom: 18px;
+  scroll-margin-top: 100px;
+  background:
+    radial-gradient(ellipse at 80% 100%, #ff263f0f, transparent 60%), #0e1016;
+}
+.module h3 {
+  font-size: clamp(24px, 2.3vw, 38px);
+}
+.ticket {
+  padding: clamp(16px, 2vw, 34px);
+  box-shadow: 0 18px 44px #0004;
+  animation: lift 0.45s ease-out;
+}
+.ticket h3 {
+  font-size: 21px;
+}
+.ticket > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--edge);
+  padding: 14px 0;
+  font-size: 14px;
+  color: #a6abb5;
+}
+.ticket strong {
+  color: white;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.page.platform,
+.page.solutions {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #ff263f12, transparent 70%),
+    linear-gradient(#ffffff05 1px, transparent 1px) 0 0/44px 44px,
+    linear-gradient(90deg, #ffffff05 1px, transparent 1px) 0 0/44px 44px;
+  padding-bottom: 10px;
+}
+.page:is(.platform, .solutions) small {
+  justify-content: center;
+}
+.platform h1 {
+  font-size: min(6vw, 90px);
+}
+.solutions h1 {
+  font-size: min(4.5vw, 76px);
+}
+.solutions .three {
+  text-align: left;
+  margin-top: 60px;
+}
+.console {
+  padding-top: 12px;
+}
+main {
+  animation: lift 0.35s ease-out;
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@media (max-width: 1350px) and (min-width: 1151px) {
+  header .logo {
+    font-size: 18px;
+    gap: 6px;
+  }
+  header .btn {
+    padding: 0 10px;
+  }
+  header .wrap {
+    width: 96%;
+  }
+  header nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 1100px) {
+  .five {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .flow {
+    grid-template-columns: 1fr;
+  }
+  .flow li {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .flow b {
+    margin: 0;
+  }
+  .flow li:not(:last-child):after {
+    top: 44px;
+    left: 22px;
+    height: 14px;
+    width: 2px;
+  }
+  .scene {
+    background-position: 60% center;
+  }
+}
+@media (max-width: 900px) {
+  .module {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .hero p {
+    max-width: 48%;
+  }
+  .hero .wrap {
+    padding-top: 60px;
+  }
+  .hero h1 {
+    font-size: 5.5vw;
+  }
+  .hero:after {
+    background:
+      linear-gradient(90deg, #07080ce6, transparent 85%),
+      linear-gradient(transparent 65%, #07080c);
+  }
+}
+@media (max-width: 720px) {
+  .hero .wrap {
+    padding: 44px 0 25px;
+  }
+  .hero p {
+    max-width: 100%;
+  }
+  .hero h1 {
+    font-size: 9.9vw;
+  }
+  .scene {
+    background-position: right center;
+  }
+  .hero:after {
+    background: linear-gradient(
+      #020406,
+      transparent 12%,
+      transparent 84%,
+      #090b10
+    );
+  }
+  .trust {
+    margin-top: 76vw;
+  }
+  .five:not(.flow) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .five a:last-child {
+    grid-column: 1/-1;
+  }
+  .five h3 {
+    overflow-wrap: anywhere;
+  }
+  .solutions h1,
+  .platform h1 {
+    height: 3.3em;
+    font-size: 7.8vw;
+  }
+  .solutions h1 span,
+  .platform h1 span {
+    text-wrap: balance;
+  }
+  .rail button {
+    font-size: 12px;
+    padding: 10px 6px;
+  }
+  .module {
+    padding: 14px;
+  }
+  .ticket > div {
+    font-size: 12px;
+  }
+  .trial .btn {
+    font-size: 14px;
+  }
+  .module small {
+    font-size: 9px;
+    letter-spacing: 0.09em;
+  }
+  .module p {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .five a:hover {
+    transform: none;
+  }
+}
+@media (max-width: 720px) {
+  .hero h1 {
+    font-size: 9.3vw;
+  }
+  .hero .trust {
+    margin-top: calc(76vw + 22px);
+  }
+  .solutions h1 {
+    font-size: 7.1vw;
+    height: 3.35em;
+  }
+  .platform h1 {
+    font-size: 6.8vw;
+    height: 2.3em;
+  }
+}

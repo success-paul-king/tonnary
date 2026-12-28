@@ -1,0 +1,257 @@
+.folio {
+  --ink: #ff6272;
+  padding-top: 40px;
+}
+.notice {
+  border-left: 2px solid var(--red);
+  padding: 7px 14px;
+  font-size: 13px;
+  color: #c3c7d2;
+  background: linear-gradient(90deg, #ff263f10, transparent);
+}
+.folio h1 {
+  font-size: clamp(40px, 5.6vw, 88px);
+}
+.folio .intro {
+  margin-block: 46px;
+}
+.filters,
+.impact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 30px 0;
+}
+.filters :is(button, a) {
+  border-radius: 8px;
+  padding: 11px 17px;
+  color: #c4cad4;
+  font-size: 14px;
+  background: #111319;
+  border: 1px solid #272933;
+  font-weight: 650;
+}
+.filters :is([aria-pressed="true"], [aria-current], button:hover, a:hover) {
+  background: color-mix(in srgb, var(--ink) 11%, #111319);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.cases,
+.story {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.cases > a {
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #111319;
+  display: flex;
+  flex-direction: column;
+}
+.cases > a:hover {
+  border-color: var(--ink);
+  color: white;
+}
+.folioPhoto {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.85;
+  border-radius: 15px;
+  isolation: isolate;
+}
+.cases .folioPhoto {
+  border-radius: 0;
+}
+.folioPhoto .photo {
+  width: 100%;
+  top: -39%;
+  position: absolute;
+  border-radius: 0;
+  z-index: -1;
+}
+.cases a:hover .photo {
+  transform: scale(1.045);
+}
+.folioPhoto > div:last-child {
+  background: linear-gradient(transparent 20%, #07080cf5);
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding: 22px;
+  font-size: clamp(18px, 1.5vw, 26px);
+  font-weight: 800;
+  gap: 12px;
+  letter-spacing: -0.035em;
+}
+.folioPhoto svg {
+  flex: none;
+  color: var(--ink);
+  margin-bottom: -5px;
+}
+.caseCopy {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.caseCopy p {
+  margin-top: auto;
+  font-size: 14px;
+}
+.caseCopy h3 {
+  margin: 16px 0 32px;
+  font-size: 23px;
+}
+.caseCopy strong,
+.impact strong {
+  font-size: 24px;
+  color: var(--ink);
+  display: block;
+}
+.caseCopy svg {
+  position: absolute;
+  bottom: 28px;
+  right: 22px;
+}
+.folio small:before {
+  background: var(--ink);
+  box-shadow: none;
+}
+.story {
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: center;
+}
+.story h1 {
+  font-size: clamp(39px, 4.6vw, 74px);
+}
+.story h2 {
+  font-size: clamp(30px, 3vw, 48px);
+}
+.impact {
+  padding: 26px;
+  border-block: 1px solid var(--edge);
+  gap: 30px;
+  align-items: center;
+}
+.impact > div {
+  color: #c2c6d1;
+  font-size: 14px;
+}
+.impact p {
+  flex: 1;
+  min-width: 190px;
+  font-size: 14px;
+}
+.mile {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  margin: 22px 0;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 18px;
+}
+.mile b,
+.ledger a,
+.math {
+  color: var(--ink);
+}
+.records {
+  margin-top: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.records .metrics {
+  margin-bottom: 30px;
+}
+.ledger {
+  overflow: auto;
+}
+.ledger table {
+  width: 100%;
+  text-align: right;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ledger :is(td, th) {
+  padding: 15px 10px;
+  border-bottom: 1px solid var(--edge);
+}
+.ledger :is(td, th):first-child {
+  text-align: left;
+}
+.ledger th {
+  color: #a6abb5;
+}
+.selected,
+.math {
+  background: #ffffff08;
+}
+.math {
+  padding: 16px;
+  margin-top: 18px;
+}
+#review,
+#walkthrough {
+  scroll-margin-top: 110px;
+}
+#workspace {
+  scroll-margin-top: 190px;
+}
+#walkthrough .trial {
+  width: 100%;
+  padding-bottom: 0;
+}
+@media (max-width: 1050px) {
+  .cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .story {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .story .folioPhoto {
+    max-width: 560px;
+  }
+}
+@media (max-width: 700px) {
+  .cases {
+    grid-template-columns: 1fr;
+  }
+  .folio .intro {
+    margin-block: 26px;
+  }
+  .folio .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .records {
+    padding: 14px;
+  }
+  .records .metrics b {
+    font-size: 14px;
+  }
+  .filters :is(button, a) {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  .impact {
+    padding: 18px 0;
+    gap: 14px;
+  }
+  .folio small {
+    letter-spacing: 0.08em;
+  }
+  .ledger td:first-child,
+  .ledger th:first-child {
+    position: sticky;
+    left: 0;
+    background: #111319;
+  }
+  .folioPhoto > div:last-child {
+    padding: 15px;
+  }
+  .folio .more {
+    flex-wrap: wrap;
+  }
+}

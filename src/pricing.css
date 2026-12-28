@@ -1,0 +1,198 @@
+.pricing {
+  background:
+    radial-gradient(ellipse 62% 550px at 50% 420px, #ff303f12, transparent),
+    linear-gradient(#ffffff03 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff03 1px, transparent 1px);
+  background-size:
+    auto,
+    64px 64px,
+    64px 64px;
+}
+.pricing section {
+  width: min(94%, 1400px);
+}
+.pricing small {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  gap: 8px;
+}
+.pricing small:before {
+  display: none;
+}
+.pricing .intro small,
+.plans article div small {
+  width: fit-content;
+  margin: auto;
+  border: 1px solid #ff303f55;
+  border-radius: 25px;
+  padding: 8px 15px;
+  background: #ff303f10;
+  color: #ff9098;
+}
+.plans article div small {
+  margin: 0;
+  font-size: 10px;
+}
+.pricing h1 {
+  font-size: clamp(36px, 5vw, 78px);
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin: 62px 0 32px;
+}
+.plans article {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 8;
+  padding: clamp(22px, 2.5vw, 38px);
+  border-radius: 22px;
+}
+.plans article:nth-child(2) {
+  background: linear-gradient(150deg, #391822, #19121a 58%, #14151c);
+  border-color: #ff495aab;
+  box-shadow: 0 0 42px #ff303f12;
+}
+.planIcon {
+  width: 56px;
+  height: 56px;
+  padding: 13px;
+  background: #ff303f0e;
+  border: 1px solid #ff303f44;
+  border-radius: 15px;
+  color: #ff6570;
+  flex: none;
+}
+.plans h2 {
+  font-size: 30px;
+  margin: 8px 0 -10px;
+}
+.plans strong {
+  color: #ff8790;
+  font-size: 15px;
+}
+.quote {
+  border-block: 1px solid var(--edge);
+  padding: 24px 0;
+  margin: 6px 0;
+}
+.pricing h3 {
+  margin: 10px 0;
+  font-size: 22px;
+}
+.plans li,
+.pricing summary,
+.custom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.plans li {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+.plans li svg {
+  background: #ff303f22;
+  padding: 3px;
+  border-radius: 50%;
+  flex: none;
+}
+.pricing svg {
+  color: #ff737e;
+}
+.pricing .btn svg {
+  color: inherit;
+}
+.pricing summary {
+  font-size: 16px;
+  font-weight: 700;
+  list-style: none;
+}
+.pricing summary::-webkit-details-marker {
+  display: none;
+}
+.pricing summary svg:last-child {
+  margin-left: auto;
+  flex: none;
+}
+.pricing details[open] summary svg:last-child {
+  rotate: 180deg;
+}
+.compare table {
+  width: 100%;
+  margin-top: 22px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.compare :is(th, td) {
+  padding: 12px;
+  border-top: 1px solid var(--edge);
+  text-align: center;
+}
+.compare th:first-child {
+  text-align: left;
+}
+.compare td svg {
+  margin: auto;
+}
+.custom {
+  gap: 22px;
+  margin-top: 24px;
+}
+.custom a {
+  margin-left: auto;
+  flex: none;
+}
+.questions {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 5%;
+  margin: 80px 0 36px;
+  padding-bottom: 70px;
+  border-bottom: 1px solid var(--edge);
+}
+.questions details {
+  padding: 22px;
+  margin: 0 0 12px;
+}
+.questions p {
+  font-size: 15px;
+}
+@media (min-width: 1151px) and (max-width: 1350px) {
+  nav {
+    gap: 13px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 960px) {
+  .plans,
+  .questions {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .pricing section {
+    width: 89%;
+    max-width: 650px;
+  }
+  .plans article {
+    grid-template-rows: auto;
+    grid-row: auto;
+    gap: 18px;
+  }
+  .custom {
+    align-items: start;
+    flex-direction: column;
+  }
+  .custom a {
+    margin: 0;
+  }
+  .plans {
+    margin-top: 36px;
+  }
+  .questions {
+    margin-top: 48px;
+  }
+}
+.pricing { overflow-x: clip; } .compare { min-width: 0; overflow: hidden; }
+.compare td { position: relative; }
