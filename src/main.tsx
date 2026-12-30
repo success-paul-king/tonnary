@@ -70,7 +70,7 @@ function Header() {
         <Logo />
         <nav className={open ? "opened" : ""}>
           {routes
-            .filter((s) => s !== "Home")
+            .filter((s) => !["Home", "Our Work", "Resources"].includes(s))
             .map((s) => (
               <div key={s}>
                 <Link to={path(s)}>
